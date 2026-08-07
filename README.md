@@ -22,6 +22,6 @@
 ## Testing Locally
 
 ```bash
-pnpm i
-pnpm dev
+npm i
+npm run dev
 ```

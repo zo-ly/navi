@@ -27,7 +27,7 @@ const Button: FC<ButtonProps> = ({
       onClick={onClick}
       style={style}
       className={cx(
-        'pointer-events-auto transition min-w-[5rem] md:min-w-[6rem] rounded-md py-2 px-5 text-[0.8125rem] font-semibold leading-5 text-center disabled:opacity-50',
+        'pointer-events-auto transition min-w-20 md:min-w-24 rounded-md py-2 px-5 text-[0.8125rem] font-semibold leading-5 text-center disabled:opacity-50',
         {
           [styles.primary]: type === 'primary',
           [styles.default]: type === 'default',

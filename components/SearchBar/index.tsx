@@ -16,7 +16,7 @@ import { getUsableEngine } from './utils/helper'
 const SearchBar: FC = () => {
   const [currentEngine, setCurrentEngine] = useState<string>()
   const [focusing, setFocusing] = useState(false)
-  const inputText = useRef<string>()
+  const inputText = useRef<string | undefined>(undefined)
 
   useEffect(() => {
     setCurrentEngine(getUsableEngine())
@@ -56,7 +56,7 @@ const SearchBar: FC = () => {
         >
           <input
             type="text"
-            className="flex-1 bg-white h-full pl-7 focus-visible:outline-none"
+            className="flex-1 bg-white h-full pl-7 focus-visible:outline-hidden"
             onInput={handleInput}
             onKeyDown={handleKeyDown}
             onFocus={() => setFocusing(true)}
