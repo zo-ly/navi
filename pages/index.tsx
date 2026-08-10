@@ -6,7 +6,7 @@ const Home: FC = () => {
   const [showQuote, setShowQuote] = useState(false)
 
   return (
-    <div className="relative min-h-[83vh] md:min-h-screen py-6 pl-6 max-w-full">
+    <div className="relative flex grow flex-col py-6 pl-6 max-w-full">
       <Quotation show={showQuote} onClick={() => setShowQuote((pre) => !pre)} />
       <Content onClick={() => setShowQuote(false)} />
     </div>
