@@ -39,12 +39,13 @@ export const useFadeState = (visible?: boolean): ['block' | 'none', number] => {
   useEffect(() => {
     if (visible) {
       setInnerVisible(visible)
-      setTimeout(() => setOpacity(1), 100)
-      return
+      const timer = setTimeout(() => setOpacity(1), 100)
+      return () => clearTimeout(timer)
     }
 
     setOpacity(0)
-    setTimeout(() => setInnerVisible(false), 350)
+    const timer = setTimeout(() => setInnerVisible(false), 350)
+    return () => clearTimeout(timer)
   }, [visible])
 
   return [innerVisible ? 'block' : 'none', opacity]
