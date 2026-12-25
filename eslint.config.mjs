@@ -3,7 +3,7 @@ import coreWebVitals from 'eslint-config-next/core-web-vitals'
 import prettierRecommended from 'eslint-plugin-prettier/recommended'
 
 const config = [
-  { ignores: ['.next/', 'node_modules/', 'next-env.d.ts'] },
+  { ignores: ['.next/', 'node_modules/', 'test-results/', 'next-env.d.ts'] },
   ...coreWebVitals,
   prettierRecommended,
   {
