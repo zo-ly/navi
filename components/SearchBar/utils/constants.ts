@@ -24,5 +24,8 @@ export const enginesMenu: {
   },
 }
 
-export const urlRegex =
-  /(https?:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/
+export const urlRegex = /^https?:\/\/\S+$/i
+
+// 不带协议的域名或 IPv4，可带端口和路径；必须整串匹配，否则「node.js 教程」会被当成网址
+export const bareHostRegex =
+  /^((\d{1,3}\.){3}\d{1,3}|([\p{L}\p{N}_-]+\.)+(\p{L}{2,}|xn--[a-z0-9-]+))(:\d+)?([/?#]\S*)?$/iu

@@ -10,8 +10,8 @@ import {
 import Image from 'next/image'
 import SearchEngines from './SearchEngines'
 import { SearchBarContext } from './utils/context'
-import { enginesMenu, urlRegex } from './utils/constants'
-import { getUsableEngine } from './utils/helper'
+import { enginesMenu } from './utils/constants'
+import { getTargetUrl, getUsableEngine } from './utils/helper'
 
 const SearchBar: FC = () => {
   const [currentEngine, setCurrentEngine] = useState<string>()
@@ -28,12 +28,10 @@ const SearchBar: FC = () => {
   }
 
   const onSearch = () => {
-    if (!inputText.current || !currentEngine) return
+    const text = inputText.current?.trim()
+    if (!text || !currentEngine) return
 
-    const url = urlRegex.test(inputText.current)
-      ? inputText.current
-      : `${enginesMenu[currentEngine].link}${inputText.current}`
-    window.location.href = url.startsWith('https') ? url : `http://${url}`
+    window.location.href = getTargetUrl(text, enginesMenu[currentEngine].link)
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
