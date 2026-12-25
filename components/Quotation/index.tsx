@@ -66,19 +66,4 @@ export interface IQuoteRes {
   }
 }
 
-export interface IQuoteV2Res {
-  caption?: string
-  content?: string
-  dateline?: string
-  fenxiang_img?: string
-  love?: string
-  note?: string
-  picture?: string
-  picture2?: string
-  picture3?: string
-  picture4?: string
-  sid?: string
-  tags?: string[]
-}
-
 export default Quotation

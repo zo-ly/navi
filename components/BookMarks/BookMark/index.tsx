@@ -1,4 +1,4 @@
-import { FC, MouseEvent, useCallback, useRef, useState } from 'react'
+import { FC, MouseEvent, useCallback, useState } from 'react'
 import cx from 'classnames'
 import Image from 'next/image'
 import { IBookMark } from '../interface'
@@ -10,7 +10,6 @@ interface BookMarkProps extends IBookMark {
 }
 
 const BookMark: FC<BookMarkProps> = ({ id, link, name, onSetting }) => {
-  const imgRef = useRef<HTMLImageElement>(null)
   const [errorOrLoading, setErrorOrLoading] = useState(true)
   const {
     attributes,
@@ -52,7 +51,6 @@ const BookMark: FC<BookMarkProps> = ({ id, link, name, onSetting }) => {
           {/*  eslint-disable-next-line @next/next/no-img-element */}
           <img
             style={{ display: errorOrLoading ? 'none' : 'block' }}
-            ref={imgRef}
             alt="icon"
             width={24}
             height={24}
