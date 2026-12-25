@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      # 用 runner 自带的 Chrome，不下载 Playwright 浏览器
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results
+          path: test-results
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg NEXT_PUBLIC_ICP_NUMBER=TEST-ICP-1 -t navi .
+      - name: Smoke test
+        run: |
+          docker run -d --name navi -p 3000:3000 navi
+          curl -sS --retry 10 --retry-delay 1 --retry-all-errors -o index.html http://localhost:3000/
+          grep -q 'TEST-ICP-1' index.html
+          image='http://localhost:3000/_next/image?url=%2Fhi.gif&w=96&q=75'
+          curl -fsS -o /dev/null "$image"
+          sleep 1
+          curl -fsS -o /dev/null -D - "$image" | grep -i 'x-nextjs-cache: HIT'
+          docker exec navi sh -c 'ls .next/cache/images | grep -q .'
+      - if: failure()
+        run: docker logs navi
+
+  # 不依赖分支保护：测试全过才会跑到这里。
+  # 只合并 npm 的小版本和补丁；GITHUB_TOKEN 无权合并改动 workflow 文件的 PR，大版本留给人看。
+  auto-merge:
+    needs: [test, docker]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@v3
+        id: meta
+      - if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.meta.outputs.update-type)
+        run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "$SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          SHA: ${{ github.event.pull_request.head.sha }}

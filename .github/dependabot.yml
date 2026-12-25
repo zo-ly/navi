@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # 避开刚发布就出问题或被投毒的版本；安全更新不受此限制
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "📦️ chore"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    # 上游还不支持，支持后删掉对应项
+    ignore:
+      # eslint-config-next 依赖的 react / import / jsx-a11y 插件最高支持 9
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint 要求 <6.1
+      - dependency-name: typescript
+        versions: [">=6.1"]
+      # next 的 peerDependencies 要求 ^1.3
+      - dependency-name: sass
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "📦️ chore"
