@@ -1,5 +1,5 @@
 # 自托管用镜像（Vercel 部署不走这里）。
-# 由 vps-infra 仓库的 sync-navi-image.yml 在 GitHub runner 上构建后推到阿里云 ACR。
+# 由 vps-infra 仓库的 sync-images.yml 在 GitHub runner 上构建后推到阿里云 ACR。
 
 FROM node:24-alpine AS builder
 WORKDIR /app
