@@ -33,3 +33,6 @@ updates:
       interval: monthly
     commit-message:
       prefix: "📦️ chore"
+    groups:
+      actions:
+        patterns: ["*"]
